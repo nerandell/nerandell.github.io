@@ -1,61 +1,18 @@
-title: Posts
-description: My Personal Blog
-author: Ankit Chandawala
-github: https://github.com/nerandell
-about: I'm a software engineer with experience in mobile, backend and distributed systems
-disqus_shortname: nerandell
-google_analytics: UA-68709154-1
-avatar_url: https://www.gravatar.com/avatar/59d563cdddde473e2cfffc61f339428e
-addthis_id: ra-5c2be88758074d7c
-
-enableTags: true
-tagarray: []
+title: Ankit Chandawala
+description: Software engineer in London. Loves travelling, biking, reading and hiking.
+url: "https://blog.ankitchandawala.com"
 
 collections:
-  project:
+  hikes:
     output: true
-    permalink: /project/:path/
+    permalink: /hikes/:name/
+
+defaults:
+  - scope: { path: "", type: hikes }
+    values: { layout: hike }
 
 social:
-    - icon: fa-twitter
-      link: "https://twitter.com/ankitchandawala"
-    - icon: fa-linkedin
-      link: "https://www.linkedin.com/in/ankitchandawala"
-    - icon: fa-github
-      link: "https://github.com/nerandell"
-    - icon: fa-stack-exchange
-      link: "https://stackoverflow.com/users/938146/icoder"
-    - icon: fa-instagram
-      link: "https://www.instagram.com/ankitchandawala"
+  - { text: GitHub,    url: "https://github.com/nerandell" }
+  - { text: LinkedIn,  url: "https://www.linkedin.com/in/ankitchandawala" }
 
-urls:
-    - text: About Me
-      url: /about/
-    - text: My Projects
-      url: /projects/
-    - text: XML Feed
-      url: /feed.xml
-
-url: "https://nerandell.github.io"
-baseurl: ""
-paginate: 20
-per_page: 20
-paginate_path: "/page/:num/"
-markdown: kramdown
-gems:
-  - jekyll-paginate
-  - jekyll-gist
-
-compress_html:
-  clippings: all
-  comments: ["<!-- ", " -->"]
-  endings: all
-  ignore:
-    envs: ['development']
-
-plugins:
-  - jekyll-seo-tag
-  - jekyll-sitemap
-
-exclude:
-  - .idea
+exclude: [README.md, Gemfile, Gemfile.lock, LICENSE, vendor]

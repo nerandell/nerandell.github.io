@@ -1,0 +1,11 @@
+---
+layout: default
+title: Hikes
+---
+<h1>Hikes</h1>
+<ul class="hike-list">
+  {% assign hikes = site.hikes | sort: "date" | reverse %}
+  {% for h in hikes %}
+  <li><a href="{{ h.url }}">{{ h.title }}</a><span>{{ h.place }} · {{ h.date | date: "%B %Y" }}</span></li>
+  {% endfor %}
+</ul>

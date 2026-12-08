@@ -1,0 +1,27 @@
+---
+layout: default
+title: Reading
+---
+<h1>Reading</h1>
+
+{% assign books = site.data.books | sort: "date" | reverse %}
+{% assign years = books | group_by_exp: "b", "b.date | date: '%Y'" %}
+
+{% for y in years %}
+<h2>{{ y.name }}</h2>
+<ul class="book-list">
+  {% for b in y.items %}
+    {% if b.gr %}
+      {% assign href = "https://www.goodreads.com/book/show/" | append: b.gr %}
+    {% else %}
+      {% capture q %}{{ b.title }} {{ b.author }}{% endcapture %}
+      {% assign enc = q | url_encode %}
+      {% assign href = "https://www.goodreads.com/search?q=" | append: enc %}
+    {% endif %}
+  <li>
+    <span class="book-title"><a href="{{ href }}" target="_blank" rel="noopener">{{ b.title }}</a></span>
+    <span class="book-meta">{{ b.author }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% endfor %}

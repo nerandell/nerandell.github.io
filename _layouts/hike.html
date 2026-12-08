@@ -1,0 +1,32 @@
+---
+layout: default
+---
+{% assign dir = "/assets/hikes/" | append: page.slug | append: "/" %}
+{% assign files = site.static_files | where_exp: "f", "f.path contains dir" | sort: "path" %}
+
+<h1>{{ page.title }}</h1>
+<p class="meta">{{ page.place }}{% if page.place and page.date %} · {% endif %}{{ page.date | date: "%B %Y" }}</p>
+{{ content }}
+
+{% for f in files %}{% assign ext = f.extname | downcase %}{% if ext == ".gpx" %}{% assign gpx = f.path %}{% break %}{% endif %}{% endfor %}
+
+{% if gpx %}
+<div id="map" data-gpx="{{ gpx }}"></div>
+<div class="stats" id="stats"></div>
+<p><a href="{{ gpx }}" download>Download GPX</a></p>
+{% endif %}
+
+<div class="photos">
+  {% for f in files %}{% assign ext = f.extname | downcase %}
+    {% if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" or ext == ".gif" %}
+      <a href="{{ f.path }}"><img src="{{ f.path }}" alt="{{ page.title }}, photo {{ forloop.index }}" loading="lazy"></a>
+    {% endif %}
+  {% endfor %}
+</div>
+
+<script src="/assets/lightbox.js"></script>
+
+{% if gpx %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/assets/hike.js"></script>
+{% endif %}

@@ -1,0 +1,38 @@
+:root{--bg:#fff;--fg:#1d1d1f;--muted:#6b6b70;--link:#1b6e4a;--line:#e5e5e8}
+@media (prefers-color-scheme:dark){:root{--bg:#141516;--fg:#ececee;--muted:#9a9aa0;--link:#6fcf9f;--line:#2b2c2e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:40rem;margin:0 auto;padding:3rem 1.25rem 5rem}
+a{color:var(--link)}
+nav{display:flex;gap:1.25rem;margin-bottom:3rem;font-size:.95rem}
+nav a{color:var(--muted);text-decoration:none}nav a[aria-current]{color:var(--fg);font-weight:600}
+h1{font-size:2rem;line-height:1.2;margin:0 0 .5rem}
+.avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;margin-bottom:1rem}
+.meta{color:var(--muted);font-size:.95rem;margin:0 0 1.5rem}
+.hike-list{list-style:none;padding:0}
+.hike-list li{padding:1rem 0;border-top:1px solid var(--line)}
+.hike-list a{font-weight:600;font-size:1.1rem}
+.hike-list span{display:block;color:var(--muted);font-size:.9rem}
+#map{height:360px;border-radius:10px;margin:1.5rem 0 .5rem;background:var(--line)}
+.stats{display:flex;gap:1.5rem;flex-wrap:wrap;color:var(--muted);font-size:.95rem}
+.stats b{color:var(--fg)}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.5rem;margin-top:2rem}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}
+footer{margin-top:4rem;color:var(--muted);font-size:.9rem}
+.lb{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center}
+.lb[hidden]{display:none}
+.lb img{max-width:92vw;max-height:88vh;object-fit:contain;border-radius:4px}
+.lb button{position:absolute;background:none;border:0;color:#fff;cursor:pointer;line-height:1;opacity:.8}
+.lb button:hover{opacity:1}
+.lb-close{top:.75rem;right:1rem;font-size:2.5rem}
+.lb-prev,.lb-next{top:50%;transform:translateY(-50%);font-size:4rem;padding:0 1rem}
+.lb-prev{left:0}.lb-next{right:0}
+.lb-count{position:absolute;bottom:1rem;left:0;right:0;text-align:center;color:#ccc;font-size:.9rem}
+.lb-single .lb-prev,.lb-single .lb-next{display:none}
+.book-list{list-style:none;padding:0;margin:0}
+.book-list li{padding:.7rem 0;border-top:1px solid var(--line)}
+.book-title{display:block;font-weight:600}
+.book-meta{display:block;color:var(--muted);font-size:.9rem}
+.book-title a{color:inherit;text-decoration:none}
+.book-title a:hover{color:var(--link);text-decoration:underline}
+h2{font-size:1.1rem;margin:2.5rem 0 .25rem;color:var(--muted);font-weight:600}
